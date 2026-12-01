@@ -1,11 +1,11 @@
--- phpMyAdmin SQL Dump
--- version 5.0.1
--- https://www.phpmyadmin.net/
---
--- Host: 127.0.0.1
--- Generation Time: Nov 22, 2026 at 10:59 AM
--- Server version: 10.4.11-MariaDB
--- PHP Version: 7.4.2
+-- ============================================================
+-- SIKURSUS Desktop - Database lengkap (termasuk UAS I: Profil Saya)
+-- Import file ini sekali saja lewat phpMyAdmin / mysql CLI.
+-- PERHATIAN: database db_sikursus lama akan DIHAPUS lalu dibuat ulang.
+-- ============================================================
+DROP DATABASE IF EXISTS `db_sikursus`;
+CREATE DATABASE `db_sikursus` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `db_sikursus`;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -186,18 +186,22 @@ CREATE TABLE `users` (
   `username` varchar(50) NOT NULL,
   `password_hash` varchar(255) NOT NULL,
   `role` enum('ADMIN','OPERATOR') NOT NULL DEFAULT 'OPERATOR',
-  `aktif` tinyint(1) NOT NULL DEFAULT 1
+  `aktif` tinyint(1) NOT NULL DEFAULT 1,
+  `nama_lengkap` varchar(100) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `no_hp` varchar(20) DEFAULT NULL,
+  `foto_profil` mediumblob DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `users`
 --
 
-INSERT INTO `users` (`id_user`, `username`, `password_hash`, `role`, `aktif`) VALUES
-(1, 'admin_demo', '120000:dFTA8SeqTcD13JGcbo7SVA==:1pU4RkK/sOZrrR+cJ2iwV+suHoxfOoImlqXkLHSbsPA=', 'ADMIN', 1),
-(2, 'operator_demo', '120000:i7sHmYAJTXJDp2qE0sktzg==:o88QZ7K9Hw0y2vIcH2KIri8QBom2ZFTsX/FrQSKjtXc=', 'OPERATOR', 1),
-(3, 'admin', '120000:ID/GhbtQCcydj6S4tXBcJQ==:b+5n3hE+jLHmEbtoR7VDjusPUpI42Kznz2GGQgedW40=', 'ADMIN', 1),
-(4, 'operator', '120000:CmseS7+OTh5AaZ9BHQnEmA==:susv1hpuVSBbbKYQeV5JB/XISX41LDnCKb4Ih+0pXzI=', 'OPERATOR', 1);
+INSERT INTO `users` (`id_user`, `username`, `password_hash`, `role`, `aktif`, `nama_lengkap`, `email`, `no_hp`, `foto_profil`) VALUES
+(1, 'admin_demo', '120000:dFTA8SeqTcD13JGcbo7SVA==:1pU4RkK/sOZrrR+cJ2iwV+suHoxfOoImlqXkLHSbsPA=', 'ADMIN', 1, 'Admin Demo', 'admin.demo@gmail.com', '08123456781', NULL),
+(2, 'operator_demo', '120000:i7sHmYAJTXJDp2qE0sktzg==:o88QZ7K9Hw0y2vIcH2KIri8QBom2ZFTsX/FrQSKjtXc=', 'OPERATOR', 1, 'Operator Demo', 'operator.demo@gmail.com', '08123456788', NULL),
+(3, 'admin', '120000:ID/GhbtQCcydj6S4tXBcJQ==:b+5n3hE+jLHmEbtoR7VDjusPUpI42Kznz2GGQgedW40=', 'ADMIN', 1, 'Administrator SIKURSUS', 'admin@gmail.com', '08123456780', NULL),
+(4, 'operator', '120000:CmseS7+OTh5AaZ9BHQnEmA==:susv1hpuVSBbbKYQeV5JB/XISX41LDnCKb4Ih+0pXzI=', 'OPERATOR', 1, 'Operator SIKURSUS', 'operator@gmail.com', '08123456789', NULL);
 
 --
 -- Indexes for dumped tables
