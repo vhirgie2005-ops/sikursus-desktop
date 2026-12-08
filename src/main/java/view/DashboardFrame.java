@@ -112,6 +112,10 @@ public class DashboardFrame extends JFrame {
         rep.add(rt);
         rep.add(rtp);
 
+        JMenu akun = new JMenu("Akun");
+        JMenuItem profil = new JMenuItem("Profil Saya");
+        akun.add(profil);
+
         JMenu out = new JMenu("Keluar");
         JMenuItem logout = new JMenuItem("Logout");
         JMenuItem exit = new JMenuItem("Tutup Aplikasi");
@@ -122,6 +126,7 @@ public class DashboardFrame extends JFrame {
         bar.add(master);
         bar.add(trx);
         bar.add(rep);
+        bar.add(akun);
         bar.add(out);
         setJMenuBar(bar);
 
@@ -136,6 +141,7 @@ public class DashboardFrame extends JFrame {
         rr.addActionListener(e -> ReportService.showPendaftaranSemua(this));
         rt.addActionListener(e -> ReportService.showPembayaranSemua(this));
         rtp.addActionListener(e -> showPaymentPeriod());
+        profil.addActionListener(e -> WindowManager.open(ProfilFrame.class, () -> new ProfilFrame(this::refreshSession)));
         logout.addActionListener(e -> logout());
         exit.addActionListener(e -> System.exit(0));
 
@@ -159,14 +165,23 @@ public class DashboardFrame extends JFrame {
             SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
             return;
         }
-        lblUser.setText("Pengguna: " + u.getUsername());
-        lblRole.setText("Role: " + u.getRole());
+        refreshSession();
         boolean admin = u.isAdmin();
         miUsers.setEnabled(admin);
         miInstruktur.setEnabled(admin);
         miKursus.setEnabled(admin);
         miKelas.setEnabled(admin);
         miPeserta.setEnabled(true);
+    }
+
+    /** Menyegarkan label sesi (dipanggil juga setelah profil diubah). */
+    private void refreshSession() {
+        User u = UserSession.getCurrentUser();
+        if (u == null) return;
+        String nama = u.getNamaLengkap();
+        boolean adaNama = nama != null && !nama.trim().isEmpty();
+        lblUser.setText("Pengguna: " + (adaNama ? nama + " (" + u.getUsername() + ")" : u.getUsername()));
+        lblRole.setText("Role: " + u.getRole());
     }
 
     private void showPaymentPeriod() {

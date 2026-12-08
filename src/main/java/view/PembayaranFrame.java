@@ -51,10 +51,11 @@ public class PembayaranFrame extends JFrame {
         JButton hapus = ViewUtil.dangerButton("Hapus");
         JButton reset = ViewUtil.neutralButton("Reset");
         JButton semua = ViewUtil.successButton("Cetak Semua");
+        JButton kuitansi = ViewUtil.successButton("Cetak Kuitansi");
         JPanel formBox = new JPanel(new BorderLayout());
         formBox.setBackground(ViewUtil.BG);
         formBox.add(form, BorderLayout.CENTER);
-        formBox.add(ViewUtil.actionPanel(simpan, ubah, hapus, reset, semua), BorderLayout.SOUTH);
+        formBox.add(ViewUtil.actionPanel(simpan, ubah, hapus, reset, semua, kuitansi), BorderLayout.SOUTH);
 
         JButton cari = ViewUtil.updateButton("Cari");
         JButton periode = ViewUtil.successButton("Cetak Periode");
@@ -82,10 +83,12 @@ public class PembayaranFrame extends JFrame {
         hapus.addActionListener(e -> delete());
         reset.addActionListener(e -> clear());
         semua.addActionListener(e -> ReportService.showPembayaranSemua(this));
+        kuitansi.addActionListener(e -> cetakKuitansi());
         periode.addActionListener(e -> period());
         cari.addActionListener(e -> load(search.getText()));
         search.addActionListener(e -> load(search.getText()));
         table.getSelectionModel().addListSelectionListener(e -> pick());
+        table.setAutoCreateRowSorter(true);
         getRootPane().setDefaultButton(simpan);
     }
 
@@ -141,6 +144,16 @@ public class PembayaranFrame extends JFrame {
             if (a.after(b)) throw new IllegalArgumentException("Tanggal awal tidak boleh setelah tanggal akhir");
             ReportService.showPembayaranPeriode(this, a, b);
         } catch (IllegalArgumentException ex) { JOptionPane.showMessageDialog(this, ex.getMessage()); }
+    }
+
+    private void cetakKuitansi() {
+        int row = table.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Pilih satu pembayaran pada tabel.");
+            return;
+        }
+        int id = Integer.parseInt(table.getValueAt(row, 0).toString());
+        ReportService.showKuitansiPembayaran(this, id);
     }
 
     private void clear() {

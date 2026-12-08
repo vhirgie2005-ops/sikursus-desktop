@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="kuitansi_pembayaran" pageWidth="420" pageHeight="595"
+              columnWidth="372" leftMargin="24" rightMargin="24"
+              topMargin="24" bottomMargin="24" whenNoDataType="NoPages">
+    <style name="Brand" fontName="SansSerif" fontSize="9" isBold="true" forecolor="#385875" vTextAlign="Middle"/>
+    <style name="Heading" fontName="SansSerif" fontSize="19" isBold="true" forecolor="#142C45" vTextAlign="Middle"/>
+    <style name="Label" fontName="SansSerif" fontSize="10" forecolor="#43566A" vTextAlign="Middle"/>
+    <style name="Value" fontName="SansSerif" fontSize="11" forecolor="#142C45" vTextAlign="Middle"/>
+    <style name="TotalLabel" fontName="SansSerif" fontSize="11" isBold="true" forecolor="#142C45" vTextAlign="Middle"/>
+    <style name="TotalValue" fontName="SansSerif" fontSize="16" isBold="true" forecolor="#142C45" hTextAlign="Right" vTextAlign="Middle"/>
+
+    <parameter name="P_ID_PEMBAYARAN" class="java.lang.Integer"/>
+    <queryString language="SQL">
+        <![CDATA[SELECT
+            pb.id_pembayaran,
+            pb.tanggal_bayar,
+            pb.nominal,
+            pb.metode,
+            pb.status AS status_pembayaran,
+
+            ps.nim,
+            ps.nama AS nama_peserta,
+            kls.nama_kelas,
+            krs.nama_kursus
+        FROM pembayaran pb
+        INNER JOIN pendaftaran p ON pb.id_pendaftaran = p.id_pendaftaran
+        INNER JOIN peserta ps ON p.id_peserta = ps.id_peserta
+        INNER JOIN kelas kls ON p.id_kelas = kls.id_kelas
+        INNER JOIN kursus krs ON kls.id_kursus = krs.id_kursus
+        WHERE pb.id_pembayaran = $P{P_ID_PEMBAYARAN}]]>
+    </queryString>
+
+    <field name="id_pembayaran" class="java.lang.Integer"/>
+    <field name="tanggal_bayar" class="java.sql.Date"/>
+    <field name="nominal" class="java.math.BigDecimal"/>
+    <field name="metode" class="java.lang.String"/>
+    <field name="status_pembayaran" class="java.lang.String"/>
+    <field name="nim" class="java.lang.String"/>
+    <field name="nama_peserta" class="java.lang.String"/>
+    <field name="nama_kelas" class="java.lang.String"/>
+    <field name="nama_kursus" class="java.lang.String"/>
+
+    <title>
+        <band height="75">
+            <staticText>
+                <reportElement style="Brand" x="14" y="8" width="344" height="16"/>
+                <text>SIKURSUS DESKTOP</text>
+            </staticText>
+            <staticText>
+                <reportElement style="Heading" x="14" y="27" width="344" height="25"/>
+                <text>KUITANSI PEMBAYARAN</text>
+            </staticText>
+            <line>
+                <reportElement x="14" y="64" width="344" height="1" forecolor="#CBD5E1"/>
+            </line>
+        </band>
+    </title>
+    <detail>
+        <band height="264" splitType="Prevent">
+            <staticText>
+                <reportElement style="Label" x="14" y="8" width="130" height="22"/>
+                <text>Nomor pembayaran</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="8" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{id_pembayaran}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="32" width="130" height="22"/>
+                <text>Nama peserta</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="32" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{nama_peserta}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="56" width="130" height="22"/>
+                <text>NIM</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="56" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{nim}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="80" width="130" height="22"/>
+                <text>Nama kursus</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="80" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{nama_kursus}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="104" width="130" height="22"/>
+                <text>Nama kelas</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="104" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{nama_kelas}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="128" width="130" height="22"/>
+                <text>Tanggal pembayaran</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="128" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{tanggal_bayar} == null ? null : new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id", "ID")).format($F{tanggal_bayar})]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="152" width="130" height="22"/>
+                <text>Metode pembayaran</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="152" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{metode}]]></textFieldExpression>
+            </textField>
+            <staticText>
+                <reportElement style="Label" x="14" y="176" width="130" height="22"/>
+                <text>Status pembayaran</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="Value" x="155" y="176" width="203" height="22"/>
+                <textFieldExpression><![CDATA[$F{status_pembayaran}]]></textFieldExpression>
+            </textField>
+            <rectangle>
+                <reportElement x="14" y="211" width="344" height="45" mode="Opaque" backcolor="#E8EEF5"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement style="TotalLabel" x="24" y="218" width="96" height="30"/>
+                <text>Total Bayar</text>
+            </staticText>
+            <textField textAdjust="ScaleFont" isBlankWhenNull="true">
+                <reportElement style="TotalValue" x="130" y="218" width="218" height="30"/>
+                <textFieldExpression><![CDATA[$F{nominal} == null ? null : "Rp" + new java.text.DecimalFormat("#,##0.##", java.text.DecimalFormatSymbols.getInstance(new java.util.Locale("id", "ID"))).format($F{nominal})]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>
+

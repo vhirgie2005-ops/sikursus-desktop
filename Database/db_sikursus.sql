@@ -1,11 +1,11 @@
--- ============================================================
--- SIKURSUS Desktop - Database lengkap (termasuk UAS I: Profil Saya)
--- Import file ini sekali saja lewat phpMyAdmin / mysql CLI.
--- PERHATIAN: database db_sikursus lama akan DIHAPUS lalu dibuat ulang.
--- ============================================================
-DROP DATABASE IF EXISTS `db_sikursus`;
-CREATE DATABASE `db_sikursus` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `db_sikursus`;
+-- phpMyAdmin SQL Dump
+-- version 5.0.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Nov 22, 2026 at 10:59 AM
+-- Server version: 10.4.11-MariaDB
+-- PHP Version: 7.4.2
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 SET AUTOCOMMIT = 0;
@@ -18,8 +18,14 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
+CREATE DATABASE IF NOT EXISTS `db_sikursus4` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `db_sikursus4`;
+
 --
--- Database: `db_sikursus`
+-- Database: `db_sikursus4`
+--
+-- Catatan: file gabungan (dump + kolom profil dari update_uas1_profil.sql).
+-- Password user `admin` = Admin123
 --
 
 -- --------------------------------------------------------
@@ -200,7 +206,7 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`id_user`, `username`, `password_hash`, `role`, `aktif`, `nama_lengkap`, `email`, `no_hp`, `foto_profil`) VALUES
 (1, 'admin_demo', '120000:dFTA8SeqTcD13JGcbo7SVA==:1pU4RkK/sOZrrR+cJ2iwV+suHoxfOoImlqXkLHSbsPA=', 'ADMIN', 1, 'Admin Demo', 'admin.demo@gmail.com', '08123456781', NULL),
 (2, 'operator_demo', '120000:i7sHmYAJTXJDp2qE0sktzg==:o88QZ7K9Hw0y2vIcH2KIri8QBom2ZFTsX/FrQSKjtXc=', 'OPERATOR', 1, 'Operator Demo', 'operator.demo@gmail.com', '08123456788', NULL),
-(3, 'admin', '120000:ID/GhbtQCcydj6S4tXBcJQ==:b+5n3hE+jLHmEbtoR7VDjusPUpI42Kznz2GGQgedW40=', 'ADMIN', 1, 'Administrator SIKURSUS', 'admin@gmail.com', '08123456780', NULL),
+(3, 'admin', '120000:QkFk9OBTV2O1z0Fz4yegmQ==:180oCc7hzFIy7rjwa5VwQNVc5eZ5+SNWwDY4sSbDxfE=', 'ADMIN', 1, 'Administrator SIKURSUS', 'admin@gmail.com', '08123456780', NULL),
 (4, 'operator', '120000:CmseS7+OTh5AaZ9BHQnEmA==:susv1hpuVSBbbKYQeV5JB/XISX41LDnCKb4Ih+0pXzI=', 'OPERATOR', 1, 'Operator SIKURSUS', 'operator@gmail.com', '08123456789', NULL);
 
 --

@@ -37,6 +37,11 @@ public final class ReportService {
     public static void showPembayaranSemua(Component parent) {
         show(parent, "laporan_pembayaran_semua", new HashMap<String, Object>());
     }
+    public static void showKuitansiPembayaran(Component parent, int idPembayaran) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("P_ID_PEMBAYARAN", idPembayaran);
+        show(parent, "kuitansi_pembayaran", params);
+    }
 
     public static void showPembayaranPeriode(Component parent, Date awal, Date akhir) {
         Map<String, Object> p = new HashMap<>();
